@@ -25,7 +25,9 @@ export function mount(root, { lesson }) {
     return;
   }
   // 確認用（__app.open）のクリアは記録していないので、次の修行・物語のつづきへは進ませない
-  const next = info.preview ? null : nextLesson(lesson.id);
+  // 練習部（チュートリアル）のあとは、ホーム画面（修行選択）を知ってもらうため、必ずホームへもどす
+  const toHomeOnly = !!lesson.tutorial;
+  const next = info.preview || toHomeOnly ? null : nextLesson(lesson.id);
   const goCert = !info.preview && allCleared() && (info.justCompletedAll || !store.get().certSeen);
   const pct = Math.round(info.rate * 100);
 
@@ -51,8 +53,9 @@ export function mount(root, { lesson }) {
               <span class="chest-item"></span>
             </button>`).join('')}
         </div>
+        ${toHomeOnly && !info.preview ? '<p class="clear-chest-note">次は<strong>修行選択</strong>の画面へ。ここから修行を選んだり、装飾部へ行ったりできるぞ。</p>' : ''}
         <div class="clear-actions">
-          <a class="btn" href="#/home">修行選択へ</a>
+          <a class="${toHomeOnly ? 'btn btn-primary btn-lg' : 'btn'}" href="#/home">修行選択へ${toHomeOnly ? ' →' : ''}</a>
           ${goCert
             ? '<a class="btn btn-primary btn-lg" href="#/epilogue">📖 物語のつづきへ</a>'
             : next ? `<a class="btn btn-primary btn-lg" href="#/lesson/${next.id}/explain">次の修行へ →</a>` : ''}
