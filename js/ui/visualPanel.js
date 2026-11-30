@@ -42,7 +42,7 @@ export function createVisualPanel(host, o) {
         ${starsHtml(lesson.difficulty || 1)}
       </div>
       ${kind === 'task' ? `
-      <div class="vp-rate" title="コード解放率 = はがした行数 / 隠れていた行数">
+      <div class="vp-rate" data-tut="rate" title="コード解放率 = はがした行数 / 隠れていた行数">
         <span class="vp-rate-label">解放率</span>
         <span class="vp-rate-bar"><span class="vp-rate-fill"></span></span>
         <span class="vp-rate-text">0/0</span>
@@ -57,7 +57,7 @@ export function createVisualPanel(host, o) {
     </div>
     <div class="vp-controls card" data-tut="controls">
       <div class="vp-row vp-row-top">
-        <div class="vp-status is-idle" role="status" aria-live="polite"><span class="vp-status-icon">●</span><span class="vp-status-text">待機中</span></div>
+        <div class="vp-status is-idle" data-tut="status" role="status" aria-live="polite"><span class="vp-status-icon">●</span><span class="vp-status-text">待機中</span></div>
         ${kind === 'task' ? '<button type="button" class="btn btn-sm" data-act="sample-run" data-tut="btn-sample-run" title="完成形を1度だけ見られる">お手本実行</button>' : ''}
         ${kind === 'explain' ? '<button type="button" class="btn btn-sm btn-success" data-act="go-task" data-tut="btn-go-task">課題へ →</button>' : ''}
       </div>

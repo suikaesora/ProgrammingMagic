@@ -30,6 +30,10 @@ export default {
       </ul>
       <p>画像の名前も文字なので <code>"</code> で囲む。数字は囲まない。</p>
 
+      <h3>print と render は、この道場の命令</h3>
+      <p>じつは <code>print</code> と <code>render</code> は、JavaScript にもともとある命令ではなく、この修行のために<strong>わしが用意した命令</strong>だ。ふつうの JavaScript では、たとえば文字を出すのに <code>console.log("こんにちは");</code> と書く。</p>
+      <p>だが、ここで覚えることがむだになるわけではないぞ。<strong>「命令の名前(材料, 材料)」という書き方</strong>、<strong>文字を <code>"</code> で囲むこと</strong>、<strong>材料をカンマで区切ること</strong>は、本物のプログラミングでもまったく同じなのだ。命令の名前が変わっても、使い方の決まりはそのまま役に立つ。</p>
+
       <h3>よくあるまちがい</h3>
       <table>
         <tr><th>まちがい</th><th>正しい書き方</th></tr>

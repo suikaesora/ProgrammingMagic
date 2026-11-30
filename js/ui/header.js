@@ -17,7 +17,7 @@ export function lessonHeader(lesson, part, { explainWarn = false } = {}) {
       <span>${escapeHtml(lesson.title)}</span>
     </div>
     <nav class="tabs" aria-label="パート">
-      <a class="tab ${part === 'explain' ? 'is-active' : ''}${explainWarn ? ' has-warn' : ''}" href="#/lesson/${lesson.id}/explain"${explainWarn ? ' title="課題の途中で見ると宝箱が1つ減ります"' : ''}>解説${explainWarn ? '<span class="tab-warn" aria-label="見ると宝箱が減ります">!</span>' : ''}</a>
+      <a class="tab ${part === 'explain' ? 'is-active' : ''}${explainWarn ? ' has-warn' : ''}" data-tut="tab-explain" href="#/lesson/${lesson.id}/explain"${explainWarn ? ' title="課題の途中で見ると宝箱が1つ減ります"' : ''}>解説${explainWarn ? '<span class="tab-warn" aria-label="見ると宝箱が減ります">!</span>' : ''}</a>
       <a class="tab ${part === 'task' ? 'is-active' : ''}" href="#/lesson/${lesson.id}/task">課題</a>
     </nav>
     <div class="topbar-spacer"></div>`;

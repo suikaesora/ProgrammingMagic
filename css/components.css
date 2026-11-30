@@ -283,6 +283,63 @@
 .tut-master { width: 56px; height: 56px; flex: none; object-fit: contain; }
 .tut-body { flex: 1; }
 .tut-text { font-weight: 700; font-size: var(--fs-sm); }
+.tut-bubble.has-figure { width: min(440px, calc(100vw - 24px)); }
+
+/* 手順の図（content/tutorial.js の figure で使う部品） */
+.tut-figure {
+  margin-top: 8px; padding: 10px; border-radius: var(--radius);
+  background: var(--c-surface-2); border: 2px solid var(--c-line);
+  font-size: var(--fs-xs); animation: fade-in .3s;
+}
+.tf-row { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.tf-arrow { font-size: 26px; font-weight: 800; color: var(--c-accent); line-height: 1; }
+.tf-cap { font-weight: 700; color: var(--c-muted); }
+.tf-note { margin-top: 6px; text-align: center; font-weight: 700; }
+.tf-lines { display: flex; flex-direction: column; gap: 3px; }
+.tf-line {
+  min-width: 150px; padding: 1px 8px; border-radius: 4px;
+  background: var(--c-muted); color: var(--c-surface); font-weight: 800; text-align: center;
+}
+.tf-line.is-open {
+  background: var(--c-surface); color: var(--c-text); border: 2px dashed var(--c-accent);
+  font-family: var(--font-code); text-align: left;
+}
+.tf-rate { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tf-bar, .tf-zone-bar {
+  display: block; width: 90px; height: 10px; overflow: hidden;
+  border: 2px solid var(--c-line); border-radius: 999px; background: var(--c-surface);
+}
+.tf-bar > span { display: block; height: 100%; background: var(--c-accent); }
+.tf-chest { width: 22px; height: 22px; object-fit: contain; }
+.tf-chests { display: flex; gap: 2px; align-items: flex-end; justify-content: center; min-height: 24px; }
+.tf-scale { display: flex; gap: 4px; }
+.tf-zone { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tf-zone-bar { width: 100%; border-radius: 0; }
+.tf-zone:first-child .tf-zone-bar { border-radius: 999px 0 0 999px; background: var(--c-accent-weak); }
+.tf-zone:nth-child(2) .tf-zone-bar { background: var(--c-accent-weak); }
+.tf-zone:last-child .tf-zone-bar { border-radius: 0 999px 999px 0; background: var(--c-accent); }
+.tf-long-arrow { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 4px; font-weight: 800; }
+.tf-tab {
+  padding: 2px 16px; border-radius: 999px; font-weight: 800;
+  background: var(--c-surface); border: 2px solid var(--c-line);
+}
+.tf-lost { position: relative; display: inline-flex; }
+.tf-lost .tf-chest { opacity: .4; }
+.tf-x {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--c-danger); font-size: 26px; font-weight: 900;
+}
+.tf-minus { font-size: 20px; color: var(--c-danger); }
 .tut-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
-.tut-progress { margin-right: auto; font-size: var(--fs-xs); }
-.tut-hint { font-size: var(--fs-xs); font-weight: 700; color: var(--c-accent); }
+.tut-actions { justify-content: flex-start; }
+.tut-prev, .tut-next { min-width: 44px; }
+.tut-prev:disabled, .tut-next:disabled { opacity: .35; cursor: not-allowed; }
+.tut-progress { font-size: var(--fs-xs); min-width: 3.5em; text-align: center; }
+.tut-hint { margin-left: auto; font-size: var(--fs-xs); font-weight: 700; color: var(--c-accent); }
+.tut-hint.hidden + .tut-next { margin-left: auto; }
+/* 練習をとばすボタン：画面の右上に、暗い幕の上でも目立つように置く */
+.tut-skip {
+  position: fixed; top: 10px; right: 16px; z-index: 1;
+  pointer-events: auto; font-weight: 800;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--c-line);
+}

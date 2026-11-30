@@ -45,11 +45,11 @@ export function mount(root) {
       </div>
       <div class="topbar-spacer"></div>
       <span class="badge">クリア ${clearedCount()} / ${lessons.length}</span>
-      <a class="btn btn-sm" href="#/deco">🎀 装飾部屋</a>
       ${done ? '<a class="btn btn-sm btn-primary" href="#/cert">📜 認定証</a>' : ''}
       <button type="button" class="btn btn-sm btn-ghost home-reset" title="進捗を消す">リセット</button>
     </header>
     <main class="home">
+     <div class="home-main">
       <h1 class="home-heading">修行をえらぼう</h1>
       <div class="map-scroll">
         <div class="map" style="width:${mapW}px;height:${mapH}px">
@@ -75,6 +75,18 @@ export function mount(root) {
         </div>
       </div>
       <section class="home-detail card" aria-live="polite"></section>
+     </div>
+      <aside class="home-side">
+        <a class="home-closet card" href="#/deco">
+          <span class="closet-pic" aria-hidden="true">
+            <img class="closet-closed" src="${config.closet.closed}" alt="">
+            <img class="closet-open" src="${config.closet.open}" alt="">
+          </span>
+          <span class="home-closet-title">🎀 装飾部屋</span>
+          <span class="home-closet-sub">集めたアイテムで<br>部屋をかざろう</span>
+          <span class="badge">アイテム ${Object.keys(store.get().collection || {}).length}個</span>
+        </a>
+      </aside>
     </main>`;
   root.querySelector('.home-top').appendChild(themeButton());
 

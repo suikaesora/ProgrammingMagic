@@ -2,8 +2,12 @@
 import { bus } from '../core/bus.js';
 import { config } from '../../content/config.js';
 import { isCleared } from '../core/progress.js';
+import { go } from '../router.js';
 
-let session = null; // { lessonId, index } 画面をまたいで進行を覚えておく
+// 画面をまたいで進行を覚えておく
+//   index : 今の手順
+//   max   : これまでに進んだ一番先の手順（ここまでは ▶ で進める。操作が必要な手順も、一度やれば ▶ で通れる）
+let session = null;
 
 /**
  * @param {{ lesson: object, scene: 'explain'|'task' }} p
@@ -15,7 +19,8 @@ export function mountTutorial({ lesson, scene }) {
   const first = steps.findIndex((s) => s.scene === scene);
   if (first < 0) return () => {};
   if (!session || session.lessonId !== lesson.id || steps[session.index]?.scene !== scene) {
-    session = { lessonId: lesson.id, index: first };
+    const max = session?.lessonId === lesson.id ? session.max : first;
+    session = { lessonId: lesson.id, index: first, max: Math.max(max, first) };
   }
 
   const root = document.createElement('div');
@@ -27,20 +32,24 @@ export function mountTutorial({ lesson, scene }) {
       <img class="tut-master" src="${config.master.image}" alt="">
       <div class="tut-body">
         <div class="tut-text"></div>
+        <div class="tut-figure hidden" aria-hidden="true"></div>
         <div class="tut-actions">
+          <button type="button" class="btn btn-sm tut-prev" aria-label="前へ" title="前の説明にもどる">◀</button>
           <span class="tut-progress muted"></span>
-          <button type="button" class="btn btn-sm tut-skip hidden">練習をとばす</button>
-          <button type="button" class="btn btn-primary btn-sm tut-next">次へ ▶</button>
-          <span class="tut-hint muted hidden">やってみよう！</span>
+          <span class="tut-hint hidden">やってみよう！</span>
+          <button type="button" class="btn btn-primary btn-sm tut-next" aria-label="次へ" title="次の説明へ">▶</button>
         </div>
       </div>
-    </div>`;
+    </div>
+    <button type="button" class="btn tut-skip hidden" title="練習をとばして、自分で修行する">練習をとばす ⏭</button>`;
   document.body.appendChild(root);
   const blocks = [...root.querySelectorAll('.tut-block')];
   const ring = root.querySelector('.tut-ring');
   const bubble = root.querySelector('.tut-bubble');
   const textEl = root.querySelector('.tut-text');
+  const figureEl = root.querySelector('.tut-figure');
   const nextBtn = root.querySelector('.tut-next');
+  const prevBtn = root.querySelector('.tut-prev');
   const hint = root.querySelector('.tut-hint');
   const skipBtn = root.querySelector('.tut-skip');
   const progress = root.querySelector('.tut-progress');
@@ -60,26 +69,42 @@ export function mountTutorial({ lesson, scene }) {
     root.remove();
   }
 
-  function advance() {
+  /** 手順 to へ移る。nav が true なら、別の画面の手順のときはその画面へ移動する */
+  function moveTo(to, { nav = false } = {}) {
     if (offEvent) { offEvent(); offEvent = null; }
-    session.index++;
-    if (session.index >= steps.length) {
+    if (to >= steps.length) {
       session = null;
       finish();
       return;
     }
-    if (steps[session.index].scene !== scene) {
-      finish(); // 次の画面で続きを表示
+    session.index = to;
+    session.max = Math.max(session.max, to);
+    if (steps[to].scene !== scene) {
+      finish(); // 移動先の画面で続きを表示
+      if (nav) go(`#/lesson/${lesson.id}/${steps[to].scene}`);
       return;
     }
     render();
   }
 
+  // 操作をして進んだとき（画面の移動は、その操作自身が行う）
+  function advance() { moveTo(session.index + 1); }
+
   function render() {
     const s = step();
     textEl.textContent = s.text;
+    // 図（省略可）。台詞の下に表示する
+    figureEl.innerHTML = s.figure || '';
+    figureEl.classList.toggle('hidden', !s.figure);
+    bubble.classList.toggle('has-figure', !!s.figure);
+    // touch: false のときは、光らせた場所もクリックできないようにふさぐ
+    ring.style.pointerEvents = s.touch === false ? 'auto' : '';
     const byNext = s.advance === 'next' || !s.advance;
-    nextBtn.classList.toggle('hidden', !byNext);
+    const isLast = session.index === steps.length - 1;
+    // 操作が必要な手順は、はじめては操作しないと進めない（一度通った所なら ▶ で進める）
+    const canNext = byNext || (!isLast && session.index < session.max);
+    nextBtn.disabled = !canNext;
+    prevBtn.disabled = session.index === 0;
     hint.classList.toggle('hidden', byNext);
     progress.textContent = `${session.index + 1} / ${steps.length}`;
     if (!byNext && s.advance.startsWith('event:')) {
@@ -142,7 +167,8 @@ export function mountTutorial({ lesson, scene }) {
     bubble.style.top = `${Math.min(Math.max(12, top), vh - bh - 12)}px`;
   }
 
-  nextBtn.addEventListener('click', advance);
+  nextBtn.addEventListener('click', () => { if (!nextBtn.disabled) moveTo(session.index + 1, { nav: true }); });
+  prevBtn.addEventListener('click', () => { if (session.index > 0) moveTo(session.index - 1, { nav: true }); });
   skipBtn.addEventListener('click', () => { session = null; finish(); });
   blocks.forEach((b) => b.addEventListener('click', () => {
     bubble.classList.remove('is-shake');

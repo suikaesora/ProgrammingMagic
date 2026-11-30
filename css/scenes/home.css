@@ -4,7 +4,11 @@
 .home-logo { font-size: var(--fs-lg); font-weight: 800; }
 .home-sub { font-size: var(--fs-xs); }
 
-.home { max-width: 1100px; margin: 0 auto; padding: 18px 16px 40px; }
+.home {
+  max-width: 1320px; margin: 0 auto; padding: 18px 16px 40px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 18px; align-items: start;
+}
+.home-main { min-width: 0; }
 .home-heading { font-size: var(--fs-xl); text-align: center; margin: 6px 0 10px; }
 
 .map-scroll {
@@ -55,3 +59,37 @@
 .home-detail-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
 .home-detail-head h2 { margin: 0; font-size: var(--fs-lg); }
 .home-detail-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* 装飾部屋へのボタン（クローゼット） */
+.home-side { position: sticky; top: 16px; padding-top: 52px; }
+.home-closet {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 16px 12px 18px; text-align: center;
+  color: var(--c-text); text-decoration: none;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--c-line);
+  transition: transform .15s var(--ease-pop);
+}
+.home-closet:hover, .home-closet:focus-visible { transform: translateY(-3px) scale(1.03); }
+.home-closet:hover .closet-pic, .home-closet:focus-visible .closet-pic { animation: closet-wiggle .4s var(--ease-pop); }
+/* 閉じた絵と開いた絵を重ねて、カーソルを当てたら入れかえる（絵は PNG を差し替えるだけでよい） */
+.closet-pic { position: relative; display: block; width: 140px; aspect-ratio: 4 / 5; }
+.closet-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .2s; }
+.closet-open { opacity: 0; }
+.home-closet:hover .closet-open, .home-closet:focus-visible .closet-open { opacity: 1; }
+.home-closet:hover .closet-closed, .home-closet:focus-visible .closet-closed { opacity: 0; }
+@keyframes closet-wiggle {
+  0% { transform: rotate(0); }
+  30% { transform: rotate(-3deg); }
+  60% { transform: rotate(2deg); }
+  100% { transform: rotate(0); }
+}
+.home-closet-title { font-weight: 800; font-size: var(--fs-lg); }
+.home-closet-sub { font-size: var(--fs-xs); color: var(--c-muted); line-height: 1.5; }
+
+/* せまい画面では、マップの下に横長で置く */
+@media (max-width: 760px) {
+  .home { grid-template-columns: minmax(0, 1fr); }
+  .home-side { position: static; padding-top: 0; }
+  .home-closet { flex-direction: row; flex-wrap: wrap; justify-content: center; text-align: left; }
+  .closet-pic { width: 80px; }
+}

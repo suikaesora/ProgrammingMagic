@@ -20,6 +20,14 @@ export const config = {
     // ※ 選んだ姿は、修行の中で render(x, y, "ren") と書いたときにも使われます
   ],
 
+  // ホーム画面の「装飾部屋」ボタンの絵（クローゼット）。
+  // 閉じた絵と開いた絵の2枚だけ。カーソルを当てると開いた絵に切りかわる（動きはプログラム側でつける）
+  // 2枚は同じ大きさ・同じ位置で描くと、切りかえたときにずれない
+  closet: {
+    closed: 'assets/closet/closed.png',
+    open: 'assets/closet/open.png',
+  },
+
   // 認定証（1枚の画像。差し替えはこのパスの画像を置き換えるだけ）
   certificateImage: 'assets/certificate.png',
 
