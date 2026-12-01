@@ -112,6 +112,13 @@ export function mount(root, { lesson }) {
   // ---- ビジュアルエリア ----
   let cleared = false;
   let hinted = false;
+  let lastResult = null; // 最後に check した実行結果（失敗したときのヒント選びに使う）
+  // 失敗したときに師匠が言うこと。task.failHint がよくある誤りを見分けたら、そちらを優先する
+  const failText = () => {
+    let hint = null;
+    try { hint = lastResult ? tk.failHint?.(lastResult) : null; } catch (e) { hint = null; }
+    return hint || tk.failMessage || 'まだクリアではないようだわ。課題をもう一度読んでみるのだぞよ。';
+  };
   const panel = createVisualPanel(main.querySelector('.pane-visual'), {
     lesson,
     kind: 'task',
@@ -123,18 +130,20 @@ export function mount(root, { lesson }) {
     onCheckpoint: (result, runner, isSample) => {
       if (isSample || cleared) return;
       let ok = false;
-      try { ok = !!lesson.check?.(result); } catch (e) { ok = false; }
+      // 書いたコードそのものも判定に使えるよう result.code として渡す
+      lastResult = { ...result, code: userEditor.getValue() };
+      try { ok = !!lesson.check?.(lastResult); } catch (e) { ok = false; }
       if (ok) {
         cleared = true;
         onClear(runner);
       } else if (result.frames >= HINT_AFTER_FRAMES && !hinted) {
         hinted = true;
-        panel.master.say(tk.failMessage || 'まだクリアではないようだわ。課題をもう一度読んでみるのだぞよ。');
+        panel.master.say(failText());
       }
     },
     onState: (state, mode, isSample) => {
       if (state === 'done' && !isSample && !cleared) {
-        panel.master.say(tk.failMessage || 'まだクリアではないようだわ。課題をもう一度読んでみるのだぞよ。');
+        panel.master.say(failText());
       }
     },
   });
@@ -159,7 +168,19 @@ export function mount(root, { lesson }) {
 
   const endTutorial = mountTutorial({ lesson, scene: 'task' });
 
+  // 制作・確認用：コンソールの __app.answer() / __app.check() などから課題画面を操作できるようにする
+  if (window.__app) {
+    window.__app.task = {
+      lesson,
+      userEditor,
+      sampleEditor,
+      /** 直前の実行結果で、この修行の check を呼ぶ（クリア処理はしない） */
+      check(result) { return !!lesson.check?.({ ...result, code: userEditor.getValue() }); },
+    };
+  }
+
   return () => {
+    if (window.__app?.task?.lesson === lesson) delete window.__app.task;
     clearTimeout(leaveTimer);
     clearTimeout(saveTimer);
     store.update((s) => { s.drafts[lesson.id] = userEditor.getValue(); });

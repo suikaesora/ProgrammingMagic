@@ -97,7 +97,20 @@ pre code { background: none; padding: 0; }
 .stars .off { color: var(--c-surface-2); -webkit-text-stroke: 1px var(--c-muted); }
 
 /* ---- スクロールバー ---- */
-* { scrollbar-width: thin; scrollbar-color: var(--c-muted) transparent; }
+/* Chrome / Edge / Safari：太さを px で指定できる（つかみやすいよう太めにする）。
+   ※ scrollbar-width / scrollbar-color を指定すると Chrome ではこちらが無視されるので、それらは Firefox だけに使う */
+::-webkit-scrollbar { width: 14px; height: 14px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--c-muted); border-radius: 7px;
+  border: 3px solid transparent; background-clip: padding-box; /* まわりに少しすき間をあける */
+}
+::-webkit-scrollbar-thumb:hover { background-color: var(--c-text); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Firefox：太さは auto（標準）がいちばん太い */
+@supports (-moz-appearance: none) {
+  * { scrollbar-width: auto; scrollbar-color: var(--c-muted) transparent; }
+}
 
 /* ---- 汎用アニメーション ---- */
 @keyframes pop-in { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }

@@ -46,6 +46,47 @@ print("12 + 30"); // " で囲むと、ただの文字としてそのまま出る
       </table>
       <p><code>|</code> は、Shift キーを押しながら <code>¥</code> キーで打てる。</p>
 
+      <details class="tips">
+        <summary>🤔 「かつ」「または」がよく分からない人へ</summary>
+        <p>論理演算は、<strong>true / false を2つ受け取って、1つの true / false にまとめる計算</strong>だ。<br>
+        <code>true</code> を「はい（OK）」、<code>false</code> を「いいえ（ダメ）」と読みかえると分かりやすい。</p>
+  
+        <p><strong><code>&amp;&amp;</code>（かつ）＝ きびしい門番</strong><br>
+        「宿題が終わった」<strong>かつ</strong>「部屋をかたづけた」なら遊びに行ってよい。<br>
+        どちらか1つでも「いいえ」なら、遊びに行けない。<strong>両方「はい」のときだけ</strong> true になる。</p>
+        <table>
+          <tr><th>左</th><th>右</th><th>左 <code>&amp;&amp;</code> 右</th></tr>
+          <tr><td>true</td><td>true</td><td><strong>true</strong></td></tr>
+          <tr><td>true</td><td>false</td><td>false</td></tr>
+          <tr><td>false</td><td>true</td><td>false</td></tr>
+          <tr><td>false</td><td>false</td><td>false</td></tr>
+        </table>
+  
+        <p><strong><code>||</code>（または）＝ やさしい門番</strong><br>
+        「お金を持っている」<strong>または</strong>「チケットを持っている」なら乗り物に乗れる。<br>
+        どちらか1つでも「はい」なら乗れる。<strong>両方「いいえ」のときだけ</strong> false になる。</p>
+        <table>
+          <tr><th>左</th><th>右</th><th>左 <code>||</code> 右</th></tr>
+          <tr><td>true</td><td>true</td><td>true</td></tr>
+          <tr><td>true</td><td>false</td><td>true</td></tr>
+          <tr><td>false</td><td>true</td><td>true</td></tr>
+          <tr><td>false</td><td>false</td><td><strong>false</strong></td></tr>
+        </table>
+  
+        <p><strong><code>!</code>（ではない）＝ あまのじゃく</strong><br>
+        1つの true / false の前につけて、<strong>反対</strong>にする。<code>!true</code> は false、<code>!false</code> は true。</p>
+  
+        <p class="note">迷ったら、<code>true</code> / <code>false</code> を「はい」「いいえ」に置きかえて、声に出して読んでみよう。<br>
+        <code>true &amp;&amp; false</code> →「はい <strong>かつ</strong> いいえ」→ 両方「はい」ではないので <strong>false</strong>。<br>
+        <code>true || false</code> →「はい <strong>または</strong> いいえ」→ 1つは「はい」なので <strong>true</strong>。</p>
+  
+        <h4>比べる計算と組み合わせる</h4>
+        <p>比べる計算の答えも true / false なので、そのまま <code>&amp;&amp;</code> や <code>||</code> でつなげられる。</p>
+        <pre><code>print(12 &gt;= 10 &amp;&amp; 12 &lt; 20); // 10以上 かつ 20より小さい？ → true &amp;&amp; true → true
+print(3 &gt; 5 || 3 === 3);    // 5より大きい または 3と同じ？ → false || true → true</code></pre>
+        <p>コードは、まず左右の比べる計算をして true / false にしてから、最後に <code>&amp;&amp;</code> や <code>||</code> でまとめる。</p>
+      </details>
+
       <h3>命令の引数にも計算が書ける</h3>
       <pre><code>render(100 + 100, 150 * 2, "slime"); // (200, 300) に出る</code></pre>
 
@@ -65,8 +106,10 @@ print(5 > 3);
 print(5 === 3);
 print(true && false);
 print(true || false);
+print(!true);
+print(12 >= 10 && 12 < 20);
 render(100 + 100, 150 * 2, "slime");`,
-    master: ['計算はコードにまかせればよいぞよ。', '比べた結果は true か false になるのだぞよ。'],
+    master: ['計算はコードにまかせればよいぞよ。', '比べた結果は true か false になるのだぞよ。', '&& は「両方はい」、|| は「どちらかはい」で true になるのだぞよ。'],
   },
 
   task: {
@@ -77,7 +120,7 @@ render(100 + 100, 150 * 2, "slime");`,
         <li>スライムを <strong>4</strong> ひきたおした。1ぴき <strong>15</strong> ゴールドなら、ぜんぶでいくら？ <code>print</code> で出そう</li>
         <li>HP <strong>80</strong> のレンが <strong>23</strong> のダメージを受けた。のこりの HP を出そう</li>
         <li>レベル <strong>12</strong> は <strong>10 以上</strong>か？ 比べた結果（true / false）を出そう</li>
-        <li>扉を通るには「鍵を持っている」<strong>かつ</strong>「扉があいている」の両方が必要だ。いま、鍵は持っている（<code>true</code>）が、扉はあいていない（<code>false</code>）。扉を通れるか（true / false）を、<code>&amp;&amp;</code> を使った式で出そう</li>
+        <li>門番のいる門を通るには「通行証を持っている」<strong>かつ</strong>「合言葉を知っている」の両方が必要だ。いま、通行証は持っている（<code>true</code>）が、合言葉は知らない（<code>false</code>）。門を通れるか（true / false）を、<code>&amp;&amp;</code> を使った式で出そう</li>
         <li>コイン（<code>"coin"</code>）を、x が <code>50 * 4</code>、y が <code>300</code> の位置に出そう</li>
       </ol>
     `,
@@ -87,7 +130,7 @@ print(4 * 15);
 print(80 - 23);
 // 3. レベル 12 は 10 以上？
 print(12 >= 10);
-// 4. 鍵を持っている(true) かつ 扉があいている(false)。扉を通れる？
+// 4. 通行証を持っている(true) かつ 合言葉を知っている(false)。門を通れる？
 print(true && false);
 // 5. コインを出す
 render(50 * 4, 300, "coin");`,
@@ -98,7 +141,7 @@ render(50 * 4, 300, "coin");`,
 
 // 3. レベル 12 は 10 以上？
 
-// 4. 鍵を持っている(true) かつ 扉があいている(false)。扉を通れる？
+// 4. 通行証を持っている(true) かつ 合言葉を知っている(false)。門を通れる？
 
 // 5. コインを出す
 `,

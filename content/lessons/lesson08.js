@@ -1,5 +1,21 @@
 // 修行8: 高速ループ魔法（onFrame によるゲームのメインループ）
 
+/**
+ * 課題に必要な書き方のうち、コードに見当たらないものの説明を返す（check と failHint で使う）
+ * code が無いとき（お手本の実行など）は確かめない
+ */
+function missingParts(code) {
+  if (typeof code !== 'string') return [];
+  const src = code.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '');
+  const parts = [
+    [/let\s+x\s*=\s*50\b/, '<code>let x = 50;</code>（x は 50 から始める）'],
+    [/keyIsDown\(\s*["']ArrowRight["']\s*\)/, '<code>keyIsDown("ArrowRight")</code>（→キー）'],
+    [/keyIsDown\(\s*["']ArrowLeft["']\s*\)/, '<code>keyIsDown("ArrowLeft")</code>（←キー）'],
+    [/if\s*\(\s*x\s*>\s*300\s*\)/, '<code>if (x > 300)</code>（x が 300 より大きいか）'],
+  ];
+  return parts.filter(([re]) => !re.test(src)).map(([, label]) => label);
+}
+
 export default {
   id: 'l08',
   title: '高速ループ魔法の修行',
@@ -105,10 +121,17 @@ onFrame(() => {
     refs: ['keyIsDown', 'text', 'onFrame', 'render', 'background'],
     sprites: ['ren', 'chest'],
     master: ['実行したら、キャンバスをクリックしてから矢印キーを押すのだぞよ。'],
-    failMessage: '→キーで x が増えるか、x が 300 をこえたら文字が出るかをたしかめるのだぞよ。',
+    failMessage: '→キーで x が増えるか、←キーで x が減るか、x が 300 をこえたら文字が出るかをたしかめるのだぞよ。',
+    // 足りない部分があれば、それを名指しで教える
+    failHint(result) {
+      const missing = missingParts(result.code);
+      return missing.length ? `${missing.join('、')}が見当たらないようだぞよ。` : null;
+    },
   },
 
   check(result) {
+    // 実行結果だけだと「←キーを書かない」「x を最初から 350 にする」などでも通ってしまうので、書いたコードも確かめる
+    if (missingParts(result.code).length) return false;
     if (typeof result.vars.x !== 'number' || result.vars.x <= 300) return false;
     return result.find('text', (c) => String(c.args[0]).includes('見つけた')).length > 0;
   },

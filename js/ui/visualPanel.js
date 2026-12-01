@@ -112,13 +112,21 @@ export function createVisualPanel(host, o) {
 
   // ---- 出力 ----
   function clearOutput() { output.innerHTML = ''; }
-  function appendLog(text, cls = '') {
+  function appendLog(text, cls = '', line = null) {
     const empty = output.querySelector('.vp-output-empty');
     if (empty) empty.remove();
     if (output.childElementCount > 300) output.firstElementChild.remove();
     const d = document.createElement('div');
     d.className = `vp-log ${cls}`;
-    d.textContent = text;
+    // コードとの対応が分かるよう、出した print の行番号を左に添える
+    if (line) {
+      const tag = document.createElement('span');
+      tag.className = 'vp-log-line';
+      tag.textContent = `${line}行目`;
+      d.append(tag, document.createTextNode(text));
+    } else {
+      d.textContent = text;
+    }
     output.appendChild(d);
     output.scrollTop = output.scrollHeight;
     return d;
@@ -157,7 +165,7 @@ export function createVisualPanel(host, o) {
   // ---- 実行 ----
   const runner = new Runner({
     canvas,
-    onPrint: (s) => appendLog(s),
+    onPrint: (s, line) => appendLog(s, '', line),
     onLine: (line) => {
       currentLine = line || null;
       updateStatus();

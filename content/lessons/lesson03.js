@@ -16,6 +16,28 @@ export default {
 print(hp);        // 箱の中身（50）が出てくる
 print(hp + 10);   // 計算にも使える（60）</code></pre>
 
+      <h3>1単語ずつ読んでみよう</h3>
+      <p><code>let hp = 50;</code> は、5つの部品でできている。</p>
+      <table>
+        <tr><th>部品</th><th>意味</th></tr>
+        <tr><td><code>let</code></td><td>「これから<strong>新しい箱を作るぞ</strong>」という合図の言葉</td></tr>
+        <tr><td><code>hp</code></td><td>箱につける<strong>名前</strong>（変数名）。自分で好きに決めてよい</td></tr>
+        <tr><td><code>=</code></td><td>右の値を、左の箱に<strong>入れる</strong></td></tr>
+        <tr><td><code>50</code></td><td>箱に入れる<strong>値</strong></td></tr>
+        <tr><td><code>;</code></td><td>1つの命令の<strong>おわり</strong>の印</td></tr>
+      </table>
+      <p>つなげて読むと「<strong>hp という名前の箱を作って、50 を入れる</strong>」となる。</p>
+      <p><code>print(hp);</code> も同じように読める。</p>
+      <table>
+        <tr><th>部品</th><th>意味</th></tr>
+        <tr><td><code>print</code></td><td>出力エリアに表示する命令</td></tr>
+        <tr><td><code>( )</code></td><td>命令にわたすもの（引数）を入れるかっこ</td></tr>
+        <tr><td><code>hp</code></td><td>箱の名前。名前を書くと、<strong>箱の中身（50）</strong>に置きかわる</td></tr>
+        <tr><td><code>;</code></td><td>命令のおわり</td></tr>
+      </table>
+      <p>つなげて読むと「<strong>hp の箱の中身を表示する</strong>」となり、<code>50</code> が出る。</p>
+      <p class="note"><code>print(hp);</code> と <code>print("hp");</code> はちがう。<code>"</code> で囲むと、ただの文字 <code>hp</code> がそのまま出る。箱の中身を出したいときは <code>"</code> をつけない。</p>
+
       <h3>中身を入れかえる</h3>
       <pre><code>hp = hp - 12;     // 「hp - 12」を計算して、hp に入れなおす（38 になる）</code></pre>
       <p class="note">この <code>=</code> は算数の「等しい」ではなく、<strong>「右の値を左の箱に入れる」</strong>という意味だ。2回目からは <code>let</code> をつけない。</p>
@@ -68,16 +90,15 @@ print(name + "が2ひき あらわれた");`,
 
   task: {
     problemHtml: `
-      <h3>課題：スライム行列のお引っこし</h3>
+      <h3>課題：スライム行列</h3>
       <ol>
         <li><code>let</code> で変数 <code>y</code> を作り、<strong>150</strong> を入れよう</li>
         <li>スライムを3びき、x が <code>100</code>・<code>200</code>・<code>300</code>、y が<strong>変数 <code>y</code></strong> の位置に出そう</li>
         <li><code>const</code> で変数 <code>name</code> を作り、<code>"スライム"</code> を入れよう</li>
         <li><code>print(name + "が3びき あらわれた！");</code> と出そう</li>
       </ol>
-      <p>できたら、<strong><code>y</code> の数字だけを 300 に書きかえて</strong>、3びきまとめて下に引っこしさせよう。y が 300 になったらクリア！</p>
     `,
-    answerCode: `let y = 300;
+    answerCode: `let y = 150;
 render(100, y, "slime");
 render(200, y, "slime");
 render(300, y, "slime");
@@ -87,14 +108,14 @@ print(name + "が3びき あらわれた！");`,
     starterCode: '',
     refs: ['render', 'print'],
     sprites: ['slime'],
-    master: ['y を1か所変えるだけで、3びきとも動くのを見るのだぞよ。'],
-    failMessage: '変数 y が 300 になっているか、3びきとも y の位置に出ているかをたしかめるのだぞよ。',
+    master: ['3びきの y には、数字ではなく変数 y を書くのだぞよ。'],
+    failMessage: '変数 y に 150 が入っているか、3びきとも y の位置に出ているか、name を使って出力しているかをたしかめるのだぞよ。',
   },
 
   check(result) {
     const v = result.vars;
-    if (v.y !== 300 || v.name !== 'スライム') return false;
-    const at = (x) => result.find('render', (c) => c.args[2] === 'slime' && c.args[0] === x && c.args[1] === 300).length > 0;
+    if (v.y !== 150 || v.name !== 'スライム') return false;
+    const at = (x) => result.find('render', (c) => c.args[2] === 'slime' && c.args[0] === x && c.args[1] === 150).length > 0;
     return at(100) && at(200) && at(300) && result.logs.some((l) => l.includes('スライムが3びき'));
   },
 };

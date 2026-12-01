@@ -1,5 +1,22 @@
 // 修行11（最終課題）: モンスターと戦うゲームを作る
 
+/**
+ * 押されたキーのとおりにバトルをやりなおし、最後の HP を返す（check と failHint で使う）
+ * stickyGuard = true のときは「一度ぼうぎょしたら、ずっとぼうぎょのまま」というよくある誤りを再現する
+ */
+function simulate(keys, stickyGuard) {
+  let h = 40;
+  let e = 30;
+  let guard = false;
+  for (const k of keys) {
+    if (h <= 0 || e <= 0) break;
+    guard = stickyGuard ? (guard || k === '2') : k === '2';
+    if (k === '1') e = Math.max(e - 8, 0);
+    if (e > 0) h = Math.max(h - (guard ? 3 : 6), 0);
+  }
+  return { h, e };
+}
+
 export default {
   id: 'l11',
   label: '最終',
@@ -76,6 +93,7 @@ attack(enemy, hero);  // ドラゴンがレンをこうげき</code></pre>
 }
 
 hero.guard = (key === "2");   // 1行ですむ</code></pre>
+      <p class="note"><code>guard</code> は<strong>毎ターン決めなおす</strong>値だ。<code>if (key === "2") { hero.guard = true; }</code> だけだと、一度ぼうぎょしたら false にもどらず、<strong>ずっとぼうぎょしたまま</strong>になってしまう。<code>hero.guard = (key === "2");</code> なら、毎ターン true か false が入りなおす。</p>
 
       <h3>この修行で用意されている命令</h3>
       <table>
@@ -138,7 +156,7 @@ print("HPがまんたんになった！");`,
         </li>
         <li><strong>バトル</strong>：
           <ul>
-            <li>レンの番：<code>hero.guard</code> に「<code>key</code> が <code>"2"</code> か」を入れる。<code>key</code> が <code>"1"</code> なら、レンがドラゴンをこうげきする</li>
+            <li>レンの番：<code>hero.guard</code> に、<strong>毎ターン</strong>「<code>key</code> が <code>"2"</code> か」（true / false）を入れなおす。<code>key</code> が <code>"1"</code> なら、レンがドラゴンをこうげきする</li>
             <li>ドラゴンの番：ドラゴンの <code>hp</code> が 0 より大きければ、ドラゴンがレンをこうげきする</li>
           </ul>
         </li>
@@ -220,7 +238,19 @@ drawScreen();
     ],
     sprites: ['ren', 'dragon'],
     master: ['これが最後の修行だ。おぬしなら、きっとできるぞよ。'],
-    failMessage: 'attack と drawScreen の関数、ダメージの計算（ぼうぎょなら半分、HP は 0 より下にならない）、最後のクリア／ゲームオーバーの表示をたしかめるのだぞよ。',
+    failMessage: 'attack と drawScreen の関数、ダメージの計算（ぼうぎょなら半分、HP は 0 より下にならない）、ぼうぎょ（guard）が毎ターン true / false に入りなおしているか、最後のクリア／ゲームオーバーの表示をたしかめるのだぞよ。',
+    // よくある誤り「guard を true にしたまま false にもどさない」を見分けて、ヒントを言う
+    failHint(result) {
+      const { hero, enemy } = result.vars || {};
+      if (!hero || !enemy || !result.keys?.length) return null;
+      const right = simulate(result.keys, false);
+      const sticky = simulate(result.keys, true);
+      const same = (r) => hero.hp === r.h && enemy.hp === r.e;
+      if (!same(right) && same(sticky)) {
+        return 'ぼうぎょが解けていないようだぞよ。guard は毎ターン true か false を入れなおすのだぞよ。<code>hero.guard = (key === "2");</code> の形を思い出すのだ。';
+      }
+      return null;
+    },
   },
 
   check(result) {
@@ -229,14 +259,7 @@ drawScreen();
     if (typeof attack !== 'function' || typeof drawScreen !== 'function') return false;
     if (!result.keys.length) return false;
     // 押されたキーのとおりにバトルをやりなおして、HP が合っているかをたしかめる
-    let h = 40;
-    let e = 30;
-    for (const k of result.keys) {
-      if (h <= 0 || e <= 0) break;
-      const guard = k === '2';
-      if (k === '1') e = Math.max(e - 8, 0);
-      if (e > 0) h = Math.max(h - (guard ? 3 : 6), 0);
-    }
+    const { h, e } = simulate(result.keys, false);
     if (hero.hp !== h || enemy.hp !== e) return false;
     if (e <= 0) return result.logs.some((l) => l.includes('クリア'));
     if (h <= 0) return result.logs.some((l) => l.includes('ゲームオーバー'));

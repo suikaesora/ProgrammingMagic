@@ -72,7 +72,12 @@
 .home-closet:hover, .home-closet:focus-visible { transform: translateY(-3px) scale(1.03); }
 .home-closet:hover .closet-pic, .home-closet:focus-visible .closet-pic { animation: closet-wiggle .4s var(--ease-pop); }
 /* 閉じた絵と開いた絵を重ねて、カーソルを当てたら入れかえる（絵は PNG を差し替えるだけでよい） */
-.closet-pic { position: relative; display: block; width: 140px; aspect-ratio: 4 / 5; }
+.closet-pic {
+  position: relative; display: block; width: 140px; aspect-ratio: 4 / 5;
+  /* 気づいてもらえるよう、ふだんは数秒おきにガタガタと揺らす（ホバー中は closet-wiggle が優先） */
+  transform-origin: 50% 100%;
+  animation: closet-idle-shake 1.5s ease-in-out 1.5s infinite;
+}
 .closet-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: opacity .2s; }
 .closet-open { opacity: 0; }
 .home-closet:hover .closet-open, .home-closet:focus-visible .closet-open { opacity: 1; }
@@ -82,6 +87,15 @@
   30% { transform: rotate(-3deg); }
   60% { transform: rotate(2deg); }
   100% { transform: rotate(0); }
+}
+/* 1.5秒周期のうち最初の約0.6秒だけ揺れて、残りは静止 */
+@keyframes closet-idle-shake {
+  0%, 40%, 100% { transform: rotate(0); }
+  7% { transform: rotate(-4deg); }
+  14% { transform: rotate(4deg); }
+  21% { transform: rotate(-3deg); }
+  28% { transform: rotate(2deg); }
+  34% { transform: rotate(-1deg); }
 }
 .home-closet-title { font-weight: 800; font-size: var(--fs-lg); }
 .home-closet-sub { font-size: var(--fs-xs); color: var(--c-muted); line-height: 1.5; }

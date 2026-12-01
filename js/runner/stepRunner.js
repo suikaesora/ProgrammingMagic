@@ -169,7 +169,8 @@ export class Runner {
     this.keys = [];
     this.sendValue = undefined;
     this.rt = createRuntime(this.canvas, {
-      onPrint: (s) => this.cb.onPrint(s),
+      // どの行の print から出たかを添えて渡す（出力欄で「○行目」と表示するため）
+      onPrint: (s) => this.cb.onPrint(s, this.program?.toUserLine(this.hs?.state.line) ?? null),
       onAsyncError: (e) => this._fail(e),
       onKey: (k) => this._onKey(k),
     });
