@@ -40,6 +40,16 @@ slime.hp = slime.hp - 5;                 // HP を 7 にする</code></pre>
   },
 };
 slime.cry();   // ぷるぷる！</code></pre>
+      <p><code>cry: () =&gt; { … },</code> を1単語ずつ読むと、こうなる。</p>
+      <table>
+        <tr><th>部品</th><th>意味</th></tr>
+        <tr><td><code>cry</code></td><td>名前。<code>name</code> や <code>hp</code> と同じく「名前: 値」の名前だ</td></tr>
+        <tr><td><code>:</code></td><td>名前と値の区切り（<code>=</code> ではない）</td></tr>
+        <tr><td><code>() =&gt; { … }</code></td><td>値として入れる「名前のない関数」（命令生み出し魔法の修行で学んだもの）</td></tr>
+        <tr><td><code>,</code></td><td>次の値との区切り。<code>}</code> のあとの <code>,</code> を忘れない</td></tr>
+      </table>
+      <p>つなげて読むと「<strong>cry という名前で、print する関数を入れておく</strong>」となる。</p>
+      <p class="note">関数の <code>}</code> のあとは <code>,</code>、オブジェクト全体の最後は <code>};</code> だ。呼び出すときは <code>slime.cry();</code> のように、最後に <code>()</code> をつける。</p>
 
       <details class="tips">
         <summary>💡 もっと知りたい人へ（TIPS）</summary>

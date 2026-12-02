@@ -32,7 +32,26 @@ export default {
       <pre><code>onFrame(() =&gt; {
   // ここが1秒に約60回くりかえされる
 });</code></pre>
-      <p><code>() =&gt; { … }</code> は、前の修行のTIPSで紹介した「名前のない関数」だ。「毎回これを実行してくれ」と、関数そのものを <code>onFrame</code> にわたしている。</p>
+      <p><code>() =&gt; { … }</code> は、前の修行で学んだ「名前のない関数」だ。「毎回これを実行してくれ」と、関数そのものを <code>onFrame</code> にわたしている。</p>
+
+      <h3>1単語ずつ読んでみよう</h3>
+      <p>かっこが2重になっているので、外側と内側に分けて読む。</p>
+      <pre><code>onFrame( わたすもの );      // 外側：いつもの命令の形
+onFrame( () =&gt; { … } );    // わたすものが「名前のない関数」になっている</code></pre>
+      <table>
+        <tr><th>部品</th><th>意味</th></tr>
+        <tr><td><code>onFrame</code></td><td>「1秒に約60回くりかえしてくれ」とたのむ命令</td></tr>
+        <tr><td><code>(</code>（1つ目）</td><td>onFrame にわたす材料（引数）の<strong>始まり</strong>。<code>print(</code> の <code>(</code> と同じ</td></tr>
+        <tr><td><code>()</code></td><td>名前のない関数の引数のかっこ。材料はないので空</td></tr>
+        <tr><td><code>=&gt;</code></td><td>アロー。ここから関数の中身だ、という印</td></tr>
+        <tr><td><code>{</code></td><td>毎回くりかえす中身の<strong>始まり</strong></td></tr>
+        <tr><td><code>}</code></td><td>中身の<strong>おわり</strong>（名前のない関数のおわり）</td></tr>
+        <tr><td><code>)</code></td><td>onFrame の材料の<strong>おわり</strong>。1つ目の <code>(</code> と組になる</td></tr>
+        <tr><td><code>;</code></td><td>命令のおわり</td></tr>
+      </table>
+      <p>つなげて読むと「<strong>{ } の中身を、onFrame に毎回実行してもらう</strong>」となる。</p>
+      <p class="note">最後は <code>}</code> だけでなく <strong><code>});</code></strong> と書く。<code>)</code> を忘れると、onFrame の材料がおわらないままになってエラーになる。<br>
+      つまり <code>print("こんにちは");</code> の <code>"こんにちは"</code> のところに、関数がまるごと入っている形だ。</p>
 
       <h3>毎回することは3つ</h3>
       <ol>

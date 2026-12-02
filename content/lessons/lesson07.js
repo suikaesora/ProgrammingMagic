@@ -38,6 +38,26 @@ summon(300, 200);   // x に 300、y に 200 が入る</code></pre>
 print(double(21));        // double(21) が 42 にかわって、42 と出る
 let power = double(5);    // 箱に入れることもできる（10）</code></pre>
 
+      <h3>名前のない関数：() =&gt; { }</h3>
+      <p>関数は、<strong>名前をつけずに</strong>作ることもできる。次の修行（<code>onFrame</code>）や、その次の修行（まとめ魔法）で使うので、ここで形を覚えておこう。</p>
+      <pre><code>function shout() {      // 名前のある関数
+  print("いくぞ！");
+}
+
+() =&gt; {                 // 名前のない関数（中身は同じ）
+  print("いくぞ！");
+}</code></pre>
+      <table>
+        <tr><th>部品</th><th>意味</th></tr>
+        <tr><td><code>( )</code></td><td>引数（材料）を入れるかっこ。材料がなければ空のまま</td></tr>
+        <tr><td><code>=&gt;</code></td><td>「アロー（矢印）」とよぶ。<code>=</code> と <code>&gt;</code> をつなげて書く。ここから中身だ、という印</td></tr>
+        <tr><td><code>{ }</code></td><td>呼ばれたときに実行する中身</td></tr>
+      </table>
+      <p><code>function</code> と名前がないだけで、中身の書き方は同じだ。<br>
+      名前がないので、このままでは呼び出せない。<strong>命令の材料としてわたしたり、箱に入れたりして</strong>使う。</p>
+      <pre><code>onFrame(() =&gt; { … });   // 次の修行：命令の材料としてわたす
+cry: () =&gt; { … },       // その次の修行：オブジェクトの中に入れる</code></pre>
+
       <h3>関数のよいところ</h3>
       <ul>
         <li>同じことを何度も書かなくてよい</li>
@@ -46,12 +66,8 @@ let power = double(5);    // 箱に入れることもできる（10）</code></p
       </ul>
 
       <details class="tips">
-        <summary>💡 もっと知りたい人へ（TIPS）：名前のない関数</summary>
-        <p>関数は、こう書くこともできる。<code>=&gt;</code> は「アロー（矢印）」とよぶ。</p>
-        <pre><code>const double = (n) =&gt; {
-  return n * 2;
-};</code></pre>
-        <p>次の修行で使う <code>onFrame(() =&gt; { … });</code> の <code>() =&gt; { … }</code> も、この「名前のない関数」だ。命令の材料として、関数そのものをわたしているのだ。</p>
+        <summary>💡 もっと知りたい人へ（TIPS）</summary>
+        <p>名前のない関数を箱に入れると、名前のある関数と同じように呼び出せる。<code>const double = (n) =&gt; { return n * 2; };</code> と書けば <code>double(21)</code> で 42 になる。</p>
         <p><code>return</code> を実行すると、関数はそこで終わる。その下の行は実行されない。</p>
       </details>
     `,
